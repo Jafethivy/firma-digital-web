@@ -1,0 +1,28 @@
+digraph Clases {
+  graph [rankdir=BT, nodesep=0.35, ranksep=0.55, fontname="Helvetica", bgcolor="white", pad=0.2];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [arrowhead=empty, arrowsize=1.1, color="#13203a", penwidth=1.1];
+
+  FE [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#e8eefc"><i><b>FirmaElectronica</b></i><br/><font point-size="9">«abstracta»</font></td></tr>
+   <tr><td align="left">- titular_ : Titular<br align="left"/>- llavePrivada_ : optional&lt;LlavePrivada&gt;<br align="left"/>- certificado_ : optional&lt;Certificado&gt;<br align="left"/></td></tr>
+   <tr><td align="left">+ generar() : void<br align="left"/>+ firmar(cadena) : string<br align="left"/>+ verificar(cadena, firmaHex) : bool<br align="left"/>+ getTitular() / setTitular()<br align="left"/>+ getCertificado() / getLlavePublicaPEM()<br align="left"/>+ descartarLlavePrivada() : void<br align="left"/># <i>firmarCSR(csr) : X509 = 0</i><br align="left"/>+ <i>getTipo() : string = 0</i><br align="left"/></td></tr></table>>];
+  FA [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#e8eefc"><b>FirmaElectronicaAdmin</b></td></tr>
+   <tr><td align="left"># firmarCSR(csr) : autofirmado<br align="left"/>+ emitirCertificadoPara(csrUsuario) : X509<br align="left"/></td></tr></table>>];
+  FU [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#e8eefc"><b>FirmaElectronicaUsuario</b></td></tr>
+   <tr><td align="left">- emisor_ : FirmaElectronicaAdmin*<br align="left"/></td></tr>
+   <tr><td align="left"># firmarCSR(csr) : lo firma el admin<br align="left"/></td></tr></table>>];
+  FA -> FE; FU -> FE;
+  FU -> FA [arrowhead=vee, style=dashed, label=" usa como emisor", fontsize=9];
+
+  RV [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#e3f5ec"><i><b>ResultadoVerificacion</b></i><br/><font point-size="9">«abstracta»</font></td></tr>
+   <tr><td align="left">- comprobaciones_ : vector&lt;Comprobacion&gt;<br align="left"/></td></tr>
+   <tr><td align="left">+ esValido() : bool<br align="left"/>+ <i>getResumen() : string = 0</i><br align="left"/></td></tr></table>>];
+  RF [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#e3f5ec"><b>ResultadoFirma</b></td></tr><tr><td align="left">pregunta 1: ¿firma válida?</td></tr></table>>];
+  RC [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#e3f5ec"><b>ResultadoCadenaConfianza</b></td></tr><tr><td align="left">pregunta 2: raíz, emisor, vigencia</td></tr></table>>];
+  RF -> RV; RC -> RV;
+
+}

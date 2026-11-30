@@ -1,0 +1,29 @@
+digraph Clases {
+  graph [rankdir=RL, nodesep=0.35, ranksep=0.55, fontname="Helvetica", bgcolor="white", pad=0.2];
+  node [shape=plain, fontname="Helvetica", fontsize=10];
+  edge [arrowhead=empty, arrowsize=1.1, color="#13203a", penwidth=1.1];
+  TI [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#fff4d9"><b>Titular</b></td></tr>
+   <tr><td align="left">- nombreComun_, correo_, organizacion_,<br align="left"/>  unidadOrganizacional_, localidad_,<br align="left"/>  estado_, pais_<br align="left"/></td></tr>
+   <tr><td align="left">+ get…() / set…()<br align="left"/>+ validar() / escribirEn(X509_NAME)<br align="left"/></td></tr></table>>];
+  AD [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#fff4d9"><b>Administrador</b></td></tr><tr><td align="left">id, certificadoId, activo</td></tr></table>>];
+  US [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#fff4d9"><b>Usuario</b></td></tr><tr><td align="left">id, certificadoVigenteId</td></tr></table>>];
+  AD -> TI; US -> TI;
+
+  RE [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#f1e8fc"><i><b>Repositorio</b></i><br/><font point-size="9">«abstracta»</font></td></tr>
+   <tr><td align="left">+ contar() : int<br align="left"/># <i>getNombreTabla() = 0</i><br align="left"/></td></tr></table>>];
+  R1 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#f1e8fc">RepositorioCertificados</td></tr></table>>];
+  R2 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#f1e8fc">RepositorioAdministradores</td></tr></table>>];
+  R3 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#f1e8fc">RepositorioUsuarios</td></tr></table>>];
+  R4 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#f1e8fc">RepositorioSolicitudes</td></tr></table>>];
+  R1 -> RE; R2 -> RE; R3 -> RE; R4 -> RE;
+
+  CO [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a">
+   <tr><td bgcolor="#fdecec"><i><b>Controlador</b></i><br/><font point-size="9">«abstracta»</font></td></tr>
+   <tr><td align="left"># responder() / leerTitular()<br align="left"/>+ <i>registrarRutas() = 0</i><br align="left"/></td></tr></table>>];
+  C1 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#fdecec">ControladorAdministrador</td></tr></table>>];
+  C2 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#fdecec">ControladorUsuario</td></tr></table>>];
+  C3 [label=<<table border="0" cellborder="1" cellspacing="0" cellpadding="4" color="#13203a"><tr><td bgcolor="#fdecec">ControladorSolicitudes</td></tr></table>>];
+  C1 -> CO; C2 -> CO; C3 -> CO;
+}
