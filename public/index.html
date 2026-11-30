@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FirmaTec · Firma digital interna</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="app">
+  <!-- ===================== Barra lateral ===================== -->
+  <aside class="lateral">
+    <div class="marca">
+      <div class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="marca-nombre">FirmaTec</div>
+        <div class="marca-sub">Firma digital interna · ITTG</div>
+      </div>
+    </div>
+
+    <nav class="menu" aria-label="Secciones">
+      <a href="#inicio" data-panel="inicio" class="menu-item">
+        <span class="menu-num">◆</span><span>Inicio</span>
+      </a>
+      <div class="menu-grupo">Autoridad (administrador)</div>
+      <a href="#admin" data-panel="admin" class="menu-item">
+        <span class="menu-num">1</span><span>Panel de administrador</span><span class="menu-estado" id="estado-paso-1"></span>
+      </a>
+      <a href="#revision" data-panel="revision" class="menu-item">
+        <span class="menu-num">4</span><span>Revisión de solicitudes</span><span class="menu-contador" id="contador-solicitudes"></span>
+      </a>
+      <div class="menu-grupo">Usuario</div>
+      <a href="#usuario" data-panel="usuario" class="menu-item">
+        <span class="menu-num">2</span><span>Panel de usuario</span>
+      </a>
+      <a href="#solicitud" data-panel="solicitud" class="menu-item">
+        <span class="menu-num">3</span><span>Solicitud de empleo</span>
+      </a>
+    </nav>
+
+    <div class="lateral-pie">
+      <div class="chip-estado" id="chip-admin">Consultando estado…</div>
+      <p class="nota-privacidad">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        Las llaves privadas nunca se guardan: se generan, se descargan y se descartan.
+      </p>
+    </div>
+  </aside>
+
+  <!-- ===================== Contenido ===================== -->
+  <main class="contenido">
+
+    <!-- ---------- INICIO ---------- -->
+    <section class="panel" id="panel-inicio" hidden>
+      <header class="encabezado">
+        <p class="sobretitulo">Sistema de firma digital con autoridad certificadora interna</p>
+        <h1>¿Qué quieres hacer?</h1>
+        <p class="descripcion">El administrador actúa como autoridad certificadora: firma los certificados de los usuarios.
+          Cada usuario firma su solicitud de empleo con su llave privada, y el administrador verifica que la firma
+          sea válida y que el certificado lo haya emitido él.</p>
+      </header>
+
+      <ol class="flujo" id="flujo">
+        <li class="flujo-paso" data-paso="1">
+          <div class="flujo-icono">1</div>
+          <div class="flujo-texto">
+            <h3>El administrador genera su certificado raíz</h3>
+            <p>Llave privada, llave pública y certificado autofirmado. Es la base de toda la confianza.</p>
+          </div>
+          <a class="boton boton-secundario" href="#admin">Ir al panel</a>
+        </li>
+        <li class="flujo-paso" data-paso="2">
+          <div class="flujo-icono">2</div>
+          <div class="flujo-texto">
+            <h3>Cada usuario obtiene su certificado</h3>
+            <p>Su certificado queda firmado por el administrador, no por él mismo.</p>
+          </div>
+          <a class="boton boton-secundario" href="#usuario">Ir al panel</a>
+        </li>
+        <li class="flujo-paso" data-paso="3">
+          <div class="flujo-icono">3</div>
+          <div class="flujo-texto">
+            <h3>El usuario firma su solicitud de empleo</h3>
+            <p>Carga su llave privada (para firmar) y su certificado (para que se pueda verificar).</p>
+          </div>
+          <a class="boton boton-secundario" href="#solicitud">Llenar solicitud</a>
+        </li>
+        <li class="flujo-paso" data-paso="4">
+          <div class="flujo-icono">4</div>
+          <div class="flujo-texto">
+            <h3>El administrador revisa las solicitudes</h3>
+            <p>Dos verificaciones independientes: la firma del documento y la cadena de confianza.</p>
+          </div>
+          <a class="boton boton-secundario" href="#revision">Revisar</a>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ---------- PANEL ADMINISTRADOR ---------- -->
+    <section class="panel" id="panel-admin" hidden>
+      <header class="encabezado">
+        <p class="sobretitulo">Paso 1 · Autoridad certificadora</p>
+        <h1>Panel de administrador</h1>
+        <p class="descripcion">Genera la llave privada, la llave pública y el certificado autofirmado del administrador.
+          Los tres archivos se descargarán automáticamente.</p>
+      </header>
+
+      <div id="admin-actual"></div>
+
+      <form class="tarjeta formulario" id="form-admin" novalidate>
+        <h2 class="tarjeta-titulo" id="titulo-form-admin">Datos del administrador</h2>
+        <div class="rejilla">
+          <label class="campo campo-ancho">
+            <span>Nombre completo <em>*</em></span>
+            <input name="nombre" required maxlength="64" placeholder="Ej. Mtro. Carlos Pérez López" autocomplete="name">
+          </label>
+          <label class="campo">
+            <span>Correo electrónico <em>*</em></span>
+            <input name="correo" type="email" required placeholder="admin@tuxtla.tecnm.mx" autocomplete="email">
+          </label>
+          <label class="campo">
+            <span>Área o departamento <em>*</em></span>
+            <input name="unidad" required placeholder="Ej. Centro de Cómputo" value="Centro de Cómputo">
+          </label>
+          <label class="campo campo-ancho">
+            <span>Organización <em>*</em></span>
+            <input name="organizacion" required value="Instituto Tecnológico de Tuxtla Gutiérrez">
+          </label>
+          <label class="campo">
+            <span>Ciudad <em>*</em></span>
+            <input name="localidad" required value="Tuxtla Gutierrez">
+          </label>
+          <label class="campo campo-2">
+            <span>Estado <em>*</em></span>
+            <input name="estado" required value="Chiapas">
+          </label>
+          <label class="campo campo-1">
+            <span>País <em>*</em></span>
+            <input name="pais" required maxlength="2" value="MX" title="Código de dos letras">
+          </label>
+        </div>
+        <p class="ayuda">Parámetros: RSA de 2048 bits · resumen SHA-512 · vigencia de 1825 días (5 años).</p>
+        <div class="acciones">
+          <button class="boton boton-primario" type="submit" id="boton-admin">Generar llaves y certificado</button>
+        </div>
+      </form>
+
+      <div id="resultado-admin"></div>
+    </section>
+
+    <!-- ---------- PANEL USUARIO ---------- -->
+    <section class="panel" id="panel-usuario" hidden>
+      <header class="encabezado">
+        <p class="sobretitulo">Paso 2 · Certificado del usuario</p>
+        <h1>Panel de usuario</h1>
+        <p class="descripcion">Genera tu llave privada, tu llave pública y tu certificado. El certificado lo firma el
+          administrador, así que necesitas que él autorice la emisión cargando su llave privada.</p>
+      </header>
+
+      <div id="aviso-sin-admin-usuario"></div>
+
+      <form class="tarjeta formulario" id="form-usuario" novalidate>
+        <h2 class="tarjeta-titulo">Tus datos</h2>
+        <div class="rejilla">
+          <label class="campo campo-ancho">
+            <span>Nombre completo <em>*</em></span>
+            <input name="nombre" required maxlength="64" placeholder="Ej. Ana Ruiz Gómez" autocomplete="name">
+          </label>
+          <label class="campo">
+            <span>Correo electrónico <em>*</em></span>
+            <input name="correo" type="email" required placeholder="tu.correo@tuxtla.tecnm.mx" autocomplete="email">
+          </label>
+          <label class="campo">
+            <span>Área o departamento <em>*</em></span>
+            <input name="unidad" required placeholder="Ej. Ing. en Sistemas" value="Ing. en Sistemas">
+          </label>
+          <label class="campo campo-ancho">
+            <span>Organización <em>*</em></span>
+            <input name="organizacion" required value="Instituto Tecnológico de Tuxtla Gutiérrez">
+          </label>
+          <label class="campo">
+            <span>Ciudad <em>*</em></span>
+            <input name="localidad" required value="Tuxtla Gutierrez">
+          </label>
+          <label class="campo campo-2">
+            <span>Estado <em>*</em></span>
+            <input name="estado" required value="Chiapas">
+          </label>
+          <label class="campo campo-1">
+            <span>País <em>*</em></span>
+            <input name="pais" required maxlength="2" value="MX">
+          </label>
+        </div>
+        <div id="aviso-usuario-existente"></div>
+
+        <h2 class="tarjeta-titulo separado">Autorización del administrador</h2>
+        <div class="zona-archivo" data-archivo="llave_admin">
+          <input type="file" name="llave_admin" id="archivo-llave-admin" accept=".pem,.key,.txt">
+          <label for="archivo-llave-admin">
+            <span class="zona-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg></span>
+            <span class="zona-texto"><strong>Llave privada del administrador</strong>
+              <small>admin_llave_privada.pem · arrástrala aquí o haz clic para buscarla</small></span>
+          </label>
+        </div>
+        <p class="ayuda">Se usa solo en memoria para firmar tu certificado y se descarta de inmediato; no se guarda.</p>
+
+        <div class="acciones">
+          <button class="boton boton-primario" type="submit" id="boton-usuario">Generar mis llaves y certificado</button>
+        </div>
+      </form>
+
+      <div id="resultado-usuario"></div>
+    </section>
+
+    <!-- ---------- SOLICITUD DE EMPLEO ---------- -->
+    <section class="panel" id="panel-solicitud" hidden>
+      <header class="encabezado">
+        <p class="sobretitulo">Paso 3 · Firma del usuario</p>
+        <h1>Solicitud de empleo</h1>
+        <p class="descripcion">Llena la solicitud y fírmala con tu llave privada. Junto con ella se enviará tu
+          certificado para que el administrador pueda verificar la firma.</p>
+      </header>
+
+      <form class="tarjeta formulario" id="form-solicitud" novalidate>
+        <h2 class="tarjeta-titulo">Datos de la solicitud</h2>
+        <div class="rejilla">
+          <label class="campo campo-ancho">
+            <span>Nombre completo <em>*</em></span>
+            <input name="nombre" required placeholder="Ej. Ana Ruiz Gómez" autocomplete="name">
+          </label>
+          <label class="campo">
+            <span>Correo electrónico <em>*</em></span>
+            <input name="correo" type="email" required autocomplete="email">
+          </label>
+          <label class="campo">
+            <span>Teléfono <em>*</em></span>
+            <input name="telefono" type="tel" required placeholder="961 123 4567" autocomplete="tel">
+          </label>
+          <label class="campo">
+            <span>Puesto solicitado <em>*</em></span>
+            <input name="puesto" required placeholder="Ej. Auxiliar de soporte técnico" list="puestos">
+            <datalist id="puestos">
+              <option value="Auxiliar de soporte técnico">
+              <option value="Desarrollador(a) web">
+              <option value="Administrador(a) de redes">
+              <option value="Docente de asignatura">
+            </datalist>
+          </label>
+          <label class="campo">
+            <span>Escolaridad <em>*</em></span>
+            <select name="escolaridad" required>
+              <option value="">Selecciona…</option>
+              <option>Bachillerato</option>
+              <option>Técnico superior</option>
+              <option>Licenciatura / Ingeniería (en curso)</option>
+              <option>Licenciatura / Ingeniería (titulado)</option>
+              <option>Maestría</option>
+              <option>Doctorado</option>
+            </select>
+          </label>
+          <label class="campo campo-2">
+            <span>Años de experiencia</span>
+            <input name="anios" type="number" min="0" max="60" value="0">
+          </label>
+          <label class="campo campo-completo">
+            <span>¿Por qué te interesa el puesto? <em>*</em></span>
+            <textarea name="motivacion" rows="4" required maxlength="2000"
+              placeholder="Describe brevemente tu experiencia y tu interés."></textarea>
+          </label>
+        </div>
+
+        <h2 class="tarjeta-titulo separado">Firma</h2>
+        <div class="rejilla-archivos">
+          <div class="zona-archivo" data-archivo="llave_privada">
+            <input type="file" name="llave_privada" id="archivo-llave-usuario" accept=".pem,.key,.txt">
+            <label for="archivo-llave-usuario">
+              <span class="zona-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.2-8.2M17 6l2 2M15 8l2 2"/></svg></span>
+              <span class="zona-texto"><strong>Tu llave privada</strong>
+                <small>…_llave_privada.pem · para firmar (no se guarda)</small></span>
+            </label>
+          </div>
+          <div class="zona-archivo" data-archivo="certificado">
+            <input type="file" name="certificado" id="archivo-certificado-usuario" accept=".crt,.pem,.cer">
+            <label for="archivo-certificado-usuario">
+              <span class="zona-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h6M7 12h4"/><circle cx="16" cy="17" r="3"/><path d="m15 20-1 2M17 20l1 2"/></svg></span>
+              <span class="zona-texto"><strong>Tu certificado</strong>
+                <small>…_certificado.crt · se guarda con la solicitud</small></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="acciones">
+          <button class="boton boton-primario" type="submit" id="boton-solicitud">Firmar y enviar solicitud</button>
+        </div>
+      </form>
+
+      <div id="resultado-solicitud"></div>
+    </section>
+
+    <!-- ---------- REVISIÓN ---------- -->
+    <section class="panel" id="panel-revision" hidden>
+      <header class="encabezado encabezado-con-acciones">
+        <div>
+          <p class="sobretitulo">Paso 4 · Verificación</p>
+          <h1>Revisión de solicitudes</h1>
+          <p class="descripcion">Cada solicitud se verifica en el momento, de dos formas independientes:
+            <strong>¿la firma es válida?</strong> y <strong>¿el certificado lo emitió el administrador?</strong></p>
+        </div>
+        <button class="boton boton-secundario" id="boton-actualizar" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg> Actualizar
+        </button>
+      </header>
+
+      <div class="resumen-revision" id="resumen-revision"></div>
+      <div class="filtros" role="group" aria-label="Filtrar solicitudes">
+        <button class="filtro activo" data-filtro="todas" type="button">Todas</button>
+        <button class="filtro" data-filtro="correctas" type="button">Sin problemas</button>
+        <button class="filtro" data-filtro="problemas" type="button">Con problemas</button>
+      </div>
+      <div id="lista-solicitudes"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de confirmación -->
+<div class="modal-fondo" id="modal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-titulo" aria-describedby="modal-texto">
+    <div class="modal-icono" aria-hidden="true">!</div>
+    <h2 id="modal-titulo">¿Confirmas?</h2>
+    <div id="modal-texto"></div>
+    <label class="modal-casilla"><input type="checkbox" id="modal-casilla"> <span id="modal-casilla-texto">Entiendo las consecuencias</span></label>
+    <div class="acciones">
+      <button class="boton boton-secundario" type="button" id="modal-cancelar">Cancelar</button>
+      <button class="boton boton-peligro" type="button" id="modal-aceptar" disabled>Sí, regenerar</button>
+    </div>
+  </div>
+</div>
+
+<div class="avisos" id="avisos" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

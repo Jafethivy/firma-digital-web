@@ -1,0 +1,92 @@
+digraph EER {
+  graph [rankdir=LR, splines=spline, nodesep=0.9, ranksep=1.6, bgcolor="white", fontname="Helvetica", pad=0.3];
+  node  [shape=plain, fontname="Helvetica", fontsize=11];
+  edge  [fontname="Helvetica", fontsize=11, fontcolor="#173c9f", color="#4a5672", penwidth=1.3, arrowsize=0.9];
+
+  certificado [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#9aa6c0">
+    <tr><td bgcolor="#1f4fd1" colspan="2"><font color="white"><b>certificado</b></font></td></tr>
+    <tr><td align="left">🔑 <b>id</b></td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">numero_serie</td><td align="left">TEXT</td></tr>
+    <tr><td align="left"><u>huella_sha256</u> (UQ)</td><td align="left">TEXT(64)</td></tr>
+    <tr><td align="left">sujeto</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">emisor</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">valido_desde</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">valido_hasta</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">es_autofirmado</td><td align="left">INTEGER(0/1)</td></tr>
+    <tr><td align="left">contenido_pem</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">registrado_en</td><td align="left">TEXT</td></tr>
+  </table>>];
+
+  administrador [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#9aa6c0">
+    <tr><td bgcolor="#1f4fd1" colspan="2"><font color="white"><b>administrador</b></font></td></tr>
+    <tr><td align="left">🔑 <b>id</b></td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">nombre_comun</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">correo</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">organizacion</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">unidad_organizacional</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">localidad</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">estado</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">pais</td><td align="left">TEXT(2)</td></tr>
+    <tr><td align="left">◆ certificado_id (FK, UQ)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">activo</td><td align="left">INTEGER(0/1)</td></tr>
+    <tr><td align="left">creado_en</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">reemplazado_en</td><td align="left">TEXT NULL</td></tr>
+  </table>>];
+
+  usuario [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#9aa6c0">
+    <tr><td bgcolor="#1f4fd1" colspan="2"><font color="white"><b>usuario</b></font></td></tr>
+    <tr><td align="left">🔑 <b>id</b></td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">nombre_comun</td><td align="left">TEXT</td></tr>
+    <tr><td align="left"><u>correo</u> (UQ)</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">organizacion</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">unidad_organizacional</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">localidad</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">estado</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">pais</td><td align="left">TEXT(2)</td></tr>
+    <tr><td align="left">creado_en</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">actualizado_en</td><td align="left">TEXT</td></tr>
+  </table>>];
+
+  emision_certificado [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#9aa6c0">
+    <tr><td bgcolor="#117a4b" colspan="2"><font color="white"><b>emision_certificado</b></font></td></tr>
+    <tr><td align="left">🔑 <b>id</b></td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">◆ usuario_id (FK)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">◆ certificado_id (FK, UQ)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">◆ administrador_id (FK)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">vigente</td><td align="left">INTEGER(0/1)</td></tr>
+    <tr><td align="left">emitido_en</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">reemplazado_en</td><td align="left">TEXT NULL</td></tr>
+  </table>>];
+
+  solicitud_empleo [label=<
+  <table border="0" cellborder="1" cellspacing="0" cellpadding="5" color="#9aa6c0">
+    <tr><td bgcolor="#1f4fd1" colspan="2"><font color="white"><b>solicitud_empleo</b></font></td></tr>
+    <tr><td align="left">🔑 <b>id</b></td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">◆ certificado_id (FK)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">◇ usuario_id (FK, NULL)</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">nombre_completo</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">correo</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">telefono</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">puesto</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">escolaridad</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">anios_experiencia</td><td align="left">INTEGER</td></tr>
+    <tr><td align="left">motivacion</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">fecha_envio</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">cadena_original</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">firma_hex</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">algoritmo_firma</td><td align="left">TEXT</td></tr>
+    <tr><td align="left">recibida_en</td><td align="left">TEXT</td></tr>
+  </table>>];
+
+  // Notación pata de gallo: tee = uno, crow = muchos, odot = cero (opcional)
+  administrador -> certificado [dir=both, arrowtail=teetee, arrowhead=teetee, label="tiene (1:1)"];
+  emision_certificado -> usuario [dir=both, arrowtail=crowodot, arrowhead=teetee, label="recibe (N:1)"];
+  emision_certificado -> certificado [dir=both, arrowtail=teetee, arrowhead=teetee, label="emite (1:1)"];
+  administrador -> emision_certificado [dir=both, arrowtail=teetee, arrowhead=crowodot, label="firma (1:N)"];
+  solicitud_empleo -> certificado [dir=both, arrowtail=crowodot, arrowhead=teetee, label="acompañada de (N:1)"];
+  usuario -> solicitud_empleo [dir=both, arrowtail=teeodot, arrowhead=crowodot, label="envía (0..1:N)"];
+}

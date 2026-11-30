@@ -1,0 +1,6 @@
+build/
+data/
+firma_digital
+*.pem
+*.crt
+*.key
