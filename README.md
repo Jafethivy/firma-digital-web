@@ -3,6 +3,8 @@
 Trabajo final de **Sistemas Operativos · Tema VI (Protección y Seguridad)**
 Instituto Tecnológico de Tuxtla Gutiérrez.
 
+**Portada del proyecto:** <https://jafethivy.github.io/firma-digital-web/>
+
 Aplicación web escrita en **C++17** en la que un administrador actúa como
 autoridad certificadora interna: firma los certificados X.509 de los usuarios,
 los usuarios firman su solicitud de empleo con su llave privada (RSA + SHA-512)
